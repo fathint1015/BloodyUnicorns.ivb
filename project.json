@@ -1,0 +1,23 @@
+{
+  "overview": "Premium cinematic single-page website for sports team Bloody Unicorns — featuring aggressive animations, dark red/silver brand design, 16 sections from hero to contact, and a backend-stored contact form.",
+  "features": [
+    "Cinematic loading screen with logo fade-in",
+    "Cursor glow and scroll progress bar",
+    "16-section single-page layout (Hero, Squad, Sponsorship, Contact, and more)",
+    "Scroll reveal animations (fade, slide, scale)",
+    "Glow hover effects on all interactive elements",
+    "Placeholder squad, sponsor, and highlights cards",
+    "Backend-stored contact form submissions",
+    "Mobile-responsive dark theme with red and silver accents"
+  ],
+  "category": "sports-entertainment",
+  "tags": [
+    "sports",
+    "landing-page",
+    "dark-theme",
+    "animations",
+    "framer-motion",
+    "single-page"
+  ],
+  "last_updated": "2026-04-13T18:22:00.953Z"
+}

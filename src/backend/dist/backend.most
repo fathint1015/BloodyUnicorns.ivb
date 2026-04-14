@@ -1,0 +1,22 @@
+// Version: 1.0.0
+type ContactId__246256953 = Nat;
+type ContactMessage__84138439 =
+  {
+    brandCompany : Text;
+    email : Text;
+    id : ContactId__246256953;
+    message : Text;
+    name : Text;
+    phone : Text;
+    timestamp : Int
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+actor {
+  stable messages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactMessage__84138439]];
+      var elementIndex : Nat__490723111
+    }
+};

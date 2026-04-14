@@ -1,0 +1,23 @@
+type ContactMessage = 
+ record {
+   brandCompany: text;
+   email: text;
+   id: ContactId;
+   message: text;
+   name: text;
+   phone: text;
+   timestamp: int;
+ };
+type ContactInput = 
+ record {
+   brandCompany: text;
+   email: text;
+   message: text;
+   name: text;
+   phone: text;
+ };
+type ContactId = nat;
+service : {
+  getContacts: () -> (vec ContactMessage) query;
+  submitContact: (input: ContactInput) -> (ContactMessage);
+}

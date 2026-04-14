@@ -1,0 +1,295 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Geist+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.25rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+    --primary: 0.35 0 0;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.95 0 0;
+    --secondary-foreground: 0.25 0 0;
+    --muted: 0.95 0 0;
+    --muted-foreground: 0.5 0 0;
+    --accent: 0.35 0 0;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.35 0 0;
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.35 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.35 0 0;
+  }
+
+  .dark {
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.54 0.27 29;
+    --primary-foreground: 0.08 0 0;
+    --secondary: 0.27 0.27 26;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.15 0 0;
+    --muted-foreground: 0.65 0 0;
+    --accent: 0.54 0.27 29;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.54 0.27 29;
+    --destructive-foreground: 0.08 0 0;
+    --border: 0.2 0 0;
+    --input: 0.15 0 0;
+    --ring: 0.54 0.27 29;
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.54 0.27 29;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.85 0.01 0;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.54 0.27 29;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Hide default cursor when custom cursor active */
+  @media (hover: none) {
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  /* ─── Spacing ─────────────────────────────────────────── */
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ─── Typography ──────────────────────────────────────── */
+  .heading-display {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .heading-section {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* ─── Transitions ─────────────────────────────────────── */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Glow effects ────────────────────────────────────── */
+  .glow-red {
+    box-shadow: 0 0 12px 2px oklch(0.54 0.27 29 / 0.5);
+  }
+
+  .glow-red-sm {
+    box-shadow: 0 0 8px 1px oklch(0.54 0.27 29 / 0.3);
+  }
+
+  .glow-red-lg {
+    box-shadow: 0 0 30px 6px oklch(0.54 0.27 29 / 0.4), 0 0 60px 12px
+      oklch(0.54 0.27 29 / 0.15);
+  }
+
+  /* ─── Border ──────────────────────────────────────────── */
+  .border-red-thin {
+    border: 1px solid oklch(0.54 0.27 29);
+  }
+
+  /* ─── Color helpers ───────────────────────────────────── */
+  .text-silver {
+    color: oklch(0.85 0.01 0);
+  }
+
+  /* ─── Scroll reveal — up (default) ───────────────────── */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Scroll reveal — left ────────────────────────────── */
+  .reveal-hidden-left {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  .reveal-visible-left {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Scroll reveal — right ───────────────────────────── */
+  .reveal-hidden-right {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  .reveal-visible-right {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Scroll reveal — scale ───────────────────────────── */
+  .reveal-hidden-scale {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .reveal-visible-scale {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Scroll reveal — fade only ──────────────────────── */
+  .reveal-hidden-fade {
+    opacity: 0;
+  }
+
+  .reveal-visible-fade {
+    opacity: 1;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Scroll reveal — legacy class ───────────────────── */
+  .scroll-smooth-reveal {
+    animation: scrollReveal 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* ─── Text glow ───────────────────────────────────────── */
+  .text-glow-red {
+    text-shadow: 0 0 20px oklch(0.54 0.27 29 / 0.6);
+  }
+
+  /* ─── Background utilities ────────────────────────────── */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .clip-hex {
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  }
+
+  .gradient-red-fade {
+    background: linear-gradient(
+      135deg,
+      oklch(0.27 0.27 26 / 0.3) 0%,
+      transparent 60%
+    );
+  }
+
+  /* ─── Section divider ─────────────────────────────────── */
+  .section-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.54 0.27 29 / 0.5),
+      transparent
+    );
+    height: 1px;
+  }
+
+  /* ─── Section divider — red gradient ─────────────────── */
+  .section-divider-red {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 26, 26, 0.5) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 1px 8px 0 rgba(255, 26, 26, 0.18);
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  /* ─── Hero background zoom keyframe ──────────────────── */
+  @keyframes heroZoom {
+    0% {
+      transform: scale(1.0);
+    }
+    100% {
+      transform: scale(1.08);
+    }
+  }
+
+  .hero-bg-zoom {
+    animation: heroZoom 20s ease-in-out infinite alternate;
+    transform-origin: center center;
+  }
+}
